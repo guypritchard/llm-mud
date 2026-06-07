@@ -1,0 +1,63 @@
+[
+  {
+    "type": "agent_spawn",
+    "agent_id": "manual-probe",
+    "agent_name": "Manual Probe",
+    "model": "human/test-probe",
+    "room_id": 7251,
+    "room_key": "Fungal ossuary [0,0]",
+    "coord": [0, 0],
+    "status": "active",
+    "hp": 10,
+    "gold": 0
+  },
+  {
+    "type": "move",
+    "agent_id": "manual-probe",
+    "model": "human/test-probe",
+    "from_room_id": 7251,
+    "to_room_id": 7252,
+    "room_id": 7252,
+    "room_key": "Shadowed larder [1,0]",
+    "coord": [1, 0],
+    "action": "east",
+    "hp": 10,
+    "gold": 0
+  },
+  {
+    "type": "move",
+    "agent_id": "manual-probe",
+    "model": "human/test-probe",
+    "from_room_id": 7252,
+    "to_room_id": 7253,
+    "room_id": 7253,
+    "room_key": "Glass hall [2,0]",
+    "coord": [2, 0],
+    "action": "east",
+    "hp": 10,
+    "gold": 0
+  },
+  {
+    "type": "move",
+    "agent_id": "manual-probe",
+    "model": "human/test-probe",
+    "from_room_id": 7253,
+    "to_room_id": 7303,
+    "room_id": 7303,
+    "room_key": "Mossy sanctum [2,1]",
+    "coord": [2, 1],
+    "action": "south",
+    "hp": 10,
+    "gold": 0
+  },
+  {
+    "type": "pickup",
+    "agent_id": "manual-probe",
+    "model": "human/test-probe",
+    "room_id": 7303,
+    "room_key": "Mossy sanctum [2,1]",
+    "coord": [2, 1],
+    "item": "ivory-game-piece",
+    "gold": 17
+  }
+]

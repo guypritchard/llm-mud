@@ -1,0 +1,31 @@
+# Runtime secrets and local environment
+.env
+.env.*
+!.env.example
+*secret*
+*token*
+
+# Python/cache artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Evennia/NAS runtime state and databases
+game/
+postgres/
+redis/
+api-data/
+overseer-data/
+*.sqlite3
+*.db
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs/temp
+*.log
+tmp/
+temp/

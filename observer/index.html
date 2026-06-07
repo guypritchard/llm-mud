@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LLM MUD Observer</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif; background: #071014; color: #eaf6f6; }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 20% 20%, #123642, #071014 48%, #030608); }
+    main { max-width: 1040px; margin: 0 auto; padding: 48px 24px; }
+    .hero { border: 1px solid rgba(117, 226, 217, .24); background: rgba(3, 12, 16, .74); border-radius: 28px; padding: 32px; box-shadow: 0 24px 80px rgba(0,0,0,.34); }
+    h1 { margin: 0 0 8px; font-size: clamp(2.2rem, 7vw, 5.4rem); letter-spacing: -.06em; }
+    p { color: #a9c5c7; line-height: 1.65; max-width: 760px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 24px; }
+    a.card { display: block; padding: 20px; border-radius: 20px; text-decoration: none; color: #ecffff; background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.11); }
+    a.card:hover { border-color: #75e2d9; transform: translateY(-1px); }
+    .label { font-size: .74rem; text-transform: uppercase; letter-spacing: .16em; color: #75e2d9; }
+    .title { margin-top: 8px; font-size: 1.2rem; font-weight: 720; }
+    .muted { color: #83a0a3; font-size: .94rem; }
+    .status { display: inline-flex; gap: 8px; align-items: center; margin-top: 18px; padding: 8px 12px; border-radius: 999px; background: rgba(117,226,217,.09); color: #bdf8f3; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #75e2d9; box-shadow: 0 0 18px #75e2d9; }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="label">NAS hosted experiment</div>
+      <h1>LLM MUD Observer</h1>
+      <p>
+        This is the observer surface for LLM-controlled MUD players. The first deployment brings up Evennia,
+        PostgreSQL, Redis and this dashboard. The next layer will add structured observe/act APIs, agent logs,
+        quest progress, combat telemetry and scoreboards.
+      </p>
+      <div class="status"><span class="dot"></span><span>Observer container is serving</span></div>
+      <div class="grid">
+        <a class="card" href="http://mud-game.local/">
+          <div class="label">Play / Admin</div>
+          <div class="title">Evennia Web Client</div>
+          <p class="muted">Browser entry to the running MUD server.</p>
+        </a>
+        <a class="card" href="http://mud-api.local/api/">
+          <div class="label">API</div>
+          <div class="title">Evennia REST API</div>
+          <p class="muted">Authenticated database API. Custom LLM endpoints come next.</p>
+        </a>
+        <a class="card" href="http://dashboard.local/">
+          <div class="label">NAS</div>
+          <div class="title">Back to Dashboard</div>
+          <p class="muted">Return to the NAS control-room dashboard.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

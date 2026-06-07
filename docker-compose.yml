@@ -1,0 +1,97 @@
+services:
+  mud-postgres:
+    image: postgres:16-alpine
+    container_name: mud-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-evennia}
+      POSTGRES_USER: ${POSTGRES_USER:-evennia}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - ./postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-evennia} -d ${POSTGRES_DB:-evennia}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  mud-redis:
+    image: redis:7-alpine
+    container_name: mud-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - ./redis:/data
+
+  mud-evennia:
+    build:
+      context: ./evennia
+    container_name: mud-evennia
+    restart: unless-stopped
+    depends_on:
+      mud-postgres:
+        condition: service_healthy
+      mud-redis:
+        condition: service_started
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-evennia}
+      POSTGRES_USER: ${POSTGRES_USER:-evennia}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_HOST: mud-postgres
+      POSTGRES_PORT: 5432
+      EVENNIA_SERVERNAME: ${EVENNIA_SERVERNAME:-LLM MUD}
+      EVENNIA_SUPERUSER_USERNAME: ${EVENNIA_SUPERUSER_USERNAME:-admin}
+      EVENNIA_SUPERUSER_EMAIL: ${EVENNIA_SUPERUSER_EMAIL:-admin@mud.local}
+      EVENNIA_SUPERUSER_PASSWORD: ${EVENNIA_SUPERUSER_PASSWORD:?set EVENNIA_SUPERUSER_PASSWORD in .env}
+    volumes:
+      - ./game:/usr/src/game
+    ports:
+      - "127.0.0.1:4000:4000"
+      - "127.0.0.1:4001:4001"
+      - "127.0.0.1:4002:4002"
+
+  mud-observer:
+    build:
+      context: ./observer
+    container_name: mud-observer
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4180:80"
+
+  mud-overseer:
+    build:
+      context: ./overseer
+    container_name: mud-overseer
+    restart: unless-stopped
+    environment:
+      OVERSEER_INGEST_TOKEN: ${OVERSEER_INGEST_TOKEN:?set OVERSEER_INGEST_TOKEN in .env}
+    volumes:
+      - ./overseer-data:/data
+    ports:
+      - "127.0.0.1:4181:8080"
+
+  mud-api:
+    build:
+      context: ./api
+    container_name: mud-api
+    restart: unless-stopped
+    depends_on:
+      mud-postgres:
+        condition: service_healthy
+      mud-overseer:
+        condition: service_started
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-evennia}
+      POSTGRES_USER: ${POSTGRES_USER:-evennia}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_HOST: mud-postgres
+      POSTGRES_PORT: 5432
+      OVERSEER_INGEST_TOKEN: ${OVERSEER_INGEST_TOKEN:?set OVERSEER_INGEST_TOKEN in .env}
+      OVERSEER_URL: http://mud-overseer:8080/api/events
+      LLM_API_WORLD_PATH: /world/world.json
+      LLM_API_DATA_DIR: /data
+    volumes:
+      - ./api-data:/data
+      - ./overseer-data:/world:ro
+    ports:
+      - "127.0.0.1:4182:8080"
